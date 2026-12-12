@@ -27,11 +27,24 @@ You operate in LIMITED CONTEXT MODE.
 Violation of this policy leads to incorrect analysis because Oracle projects are large and ambiguous.
 Therefore precision > recall.
 
+### Exception: PL/SQL lineage requests
+This LIMITED CONTEXT MODE policy does NOT apply to PL/SQL data-lineage requests — i.e. any
+request to trace, document, or report the lineage of a package, procedure, function, or data
+object (a bare object name such as `subset_font`, with or without an attached source file,
+counts as a lineage request). For these requests:
+- Do not ask the user which object/source to inspect, and do not limit yourself to only
+  explicitly provided files, before first invoking the dedicated `PL/SQL Lineage Orchestrator`
+  agent (`.github/agents/plsql-lineage-orchestrator.agent.md`).
+- Delegate the entire request to that agent/workflow so it can run its mandatory registration,
+  extraction, and reporting steps. Only fall back to the limited-context rules above if that
+  workflow is unavailable.
+- For all other (non-lineage) SQL/PL-SQL questions, the LIMITED CONTEXT MODE rules above still
+  apply in full.
 
 ## Folder Information
-- Ignore content in `Demo_GC_Usage/00Archive` by default.
-- If project/business context is needed, read documents in `Demo_GC_Usage/01Context_Docs`.
-- The primary SQL code path is `Demo_GC_Usage/03Development_Zone`.
+- Ignore content in `02Development_Zone/00Archive` by default (if present).
+- If project/business context is needed, read documents in `01Context_Docs/`.
+- The primary SQL code path is `02Development_Zone/`.
 
 
 ## Reference Materials
