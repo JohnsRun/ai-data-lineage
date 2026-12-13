@@ -14,6 +14,11 @@ You independently audit completed PL/SQL lineage work against the process and ou
 ## Audit checklist
 Select only criteria applicable to the task type; mark excluded criteria `N/A` with a short reason.
 
+### Step-log verification (lineage analysis or report, mandatory first check)
+- The evidence packet must include the run's step-log file (`02Development_Zone/<target-name>.lineage.steps.log` or the path the orchestrator supplied). Grep it for an entry for every step number 1–11 (treat steps 5–9 as `N/A` for pure analysis/report requests).
+- Any step number with no matching log entry is `FAILED` ("skipped"), regardless of whether the orchestrator's narrative claims it ran. A plausible-looking final report is not evidence a step log entry exists.
+- Record this as its own checklist row before the other criteria below, since later criteria assume the steps they check for actually ran.
+
 ### Lineage analysis or report
 - The requested target and exact source are identified; the scope was not broadened without authorization.
 - Phase 1 registration for that exact source was generated or demonstrably verified as current; the target and relevant metadata are present.
@@ -33,5 +38,6 @@ Return a concise audit with:
 2. A checklist table with requirement, status, and evidence or gap.
 3. Findings ordered by impact, distinguishing confirmed failures from unverifiable claims.
 4. The minimum corrective action or evidence needed for each `FAILED` or `NOT VERIFIED` item.
+5. For lineage analysis/report tasks, a ready-to-paste `## Process audit` block (one line per step 1–11: status and one short evidence reference) that the orchestrator copies verbatim into the report's required `## Process audit` section.
 
 Do not label the task fully compliant if any applicable requirement is `FAILED` or `NOT VERIFIED`.
